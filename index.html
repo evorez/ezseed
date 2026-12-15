@@ -994,7 +994,7 @@ Object.keys(TYPES).forEach(t=>sprites[t]=makeSprite(t));
 function renderApps(){
  $('appGrid').innerHTML=APPS.map(a=>
   '<button class="app glass'+(a.featured?' featured':'')+'" style="--tint:'+a.tint+';--tcol:'+a.tcol+'" data-open="'+(a.layer||'all')+'" data-dim="'+(a.dim||'overworld')+'">'+
-   '<span class="ico">'+(sprites[a.layer]?'<img alt="" src="'+sprites[a.layer].toDataURL()+'">':svg(a.icon,21))+'</span><span class="app-body"><span class="tag">'+a.tag+'</span><h3>'+a.title+'</h3><p>'+a.desc+'</p></span>'+
+   '<span class="ico">'+(sprites[a.layer]?'<img alt="" src="'+sprites[a.layer].toDataURL()+'">':svg(a.icon,21))+'</span><span class="app-body"><span class="tag">'+a.tag+'</span><h3>'+a.title+'</h3></span>'+
    '<span class="go">Open app '+svg('arrow',14)+'</span></button>').join('');
 }
 renderApps();
