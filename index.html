@@ -114,10 +114,10 @@ h1{font-size:clamp(42px,5.4vw,70px);line-height:1.04;letter-spacing:-.055em;marg
 .section-head h2{font-size:30px;letter-spacing:-.045em;margin:0 0 6px;font-weight:800}
 .section-head p{margin:0;color:var(--muted);font-size:13px}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.apps{perspective:1500px;perspective-origin:50% 22%}
+.apps{perspective:2600px;perspective-origin:50% 30%}
 .app{--rx:0deg;--ry:0deg;--lift:0px;--mx:50%;--my:0%;
   position:relative;padding:19px;border-radius:18px;text-align:left;display:flex;flex-direction:column;gap:9px;min-height:168px;overflow:visible;width:100%;color:var(--ink);-webkit-appearance:none;appearance:none;
-  transform:rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0,var(--lift),0);transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0,var(--lift),0);
   transition:transform .62s cubic-bezier(.22,1,.36,1),box-shadow .38s ease,border-color .26s ease,opacity .5s ease}
 .app:hover{border-color:var(--accent);box-shadow:0 22px 44px -18px rgba(26,21,48,.26),0 5px 12px rgba(26,21,48,.05)}
 .app::after{display:none}
@@ -127,14 +127,11 @@ h1{font-size:clamp(42px,5.4vw,70px);line-height:1.04;letter-spacing:-.055em;marg
 .app.tilt::before,.app:focus-visible::before{opacity:1}
 .app.tilt{transition:transform .11s linear,box-shadow .38s ease,border-color .26s ease;z-index:5}
 .app>.ico,.app>.app-body,.app>.go{position:relative;z-index:3}
-.app>.ico{transform:translateZ(6px);transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.app>.app-body,.app>.go{transform:none}
-.app.tilt>.ico{transform:translateZ(14px)}
 .app.in{animation:cardIn .78s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*52ms)}
 .apps.rv-up .app.in{animation-delay:calc(var(--i,0)*22ms)}
 .apps.fx .app{opacity:0}
 .apps.fx .app.in{opacity:1}
-@keyframes cardIn{0%{opacity:0;transform:translate3d(0,18px,0)}60%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes cardIn{0%{opacity:0;transform:translate3d(0,12px,0)}60%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0)}}
 .app.featured{grid-column:span 3;flex-direction:row;align-items:center;min-height:112px;gap:20px;background:var(--surface2);border-color:#e2dbfa}
 .app.featured .app-body{flex:1}
 .app .ico{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;background:var(--tint,var(--lilac));border:1px solid var(--line)}
@@ -1049,7 +1046,7 @@ renderApps();
  }
  if(reduce.matches)return;
  let active=null,point=null,rect=null,frame=0;
- const MAX_EDGE=5.4,MAX_WIDE=2.6;
+ const MAX_EDGE=3.2,MAX_WIDE=1.6;
  function resetCard(card){
   if(!card)return;
   card.classList.remove('tilt');
@@ -1069,7 +1066,7 @@ renderApps();
   active.style.setProperty('--rx',(((.5-py)*2*max).toFixed(2))+'deg');
   active.style.setProperty('--mx',(px*100).toFixed(1)+'%');
   active.style.setProperty('--my',(py*100).toFixed(1)+'%');
-  active.style.setProperty('--lift',wide?'-4px':'-7px');
+  active.style.setProperty('--lift',wide?'-3px':'-5px');
   active.classList.add('tilt');
  }
  function clear(){
