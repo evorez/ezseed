@@ -132,6 +132,7 @@ h1{font-size:clamp(42px,5.4vw,70px);line-height:1.04;letter-spacing:-.055em;marg
 .app>.go{transform:translateZ(30px)}
 .app.tilt>.ico{transform:translateZ(54px) scale(1.06)}
 .app.in{animation:cardIn .78s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*52ms)}
+.apps.rv-up .app.in{animation-delay:calc(var(--i,0)*22ms)}
 .apps.fx .app{opacity:0}
 .apps.fx .app.in{opacity:1}
 @keyframes cardIn{0%{opacity:0;transform:translate3d(0,34px,0) rotateX(-17deg) scale(.955)}55%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) rotateY(0) scale(1)}}
@@ -1028,11 +1029,21 @@ renderApps();
  grid.classList.add('fx');
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
- // staggered 3D entrance, played once as the grid scrolls in
+ // staggered 3D entrance that replays every time the grid scrolls back into view
  if('IntersectionObserver' in window && !reduce.matches){
   const io=new IntersectionObserver(entries=>{
-   entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-  },{rootMargin:'0px 0px -6% 0px',threshold:.1});
+   entries.forEach(en=>{
+    const card=en.target;
+    if(en.isIntersecting){
+     if(card.classList.contains('in'))return;
+     card.classList.remove('in');
+     void card.offsetWidth; // flush so the animation restarts on every pass
+     card.classList.add('in');
+    }else{
+     card.classList.remove('in');
+    }
+   });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0});
   cards.forEach(c=>io.observe(c));
  }else{
   cards.forEach(c=>c.classList.add('in'));
@@ -1087,7 +1098,12 @@ renderApps();
  });
  grid.addEventListener('pointercancel',clear);
  window.addEventListener('blur',clear);
- window.addEventListener('scroll',clear,{passive:true});
+ let lastY=window.scrollY||0;
+ window.addEventListener('scroll',()=>{
+  clear();
+  const y=window.scrollY||0;
+  if(Math.abs(y-lastY)>2){grid.classList.toggle('rv-up',y<lastY);lastY=y;}
+ },{passive:true});
  window.addEventListener('resize',clear,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
  grid.addEventListener('focusout',e=>{
